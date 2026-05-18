@@ -434,19 +434,13 @@ export default function App() {
             </div>
 
             {filteredProdutos.slice(0, 20).map((produto) => (
-              <div
-                key={produto.id}
-                style={{
-                  padding: '12px 0',
-                  borderBottom: '1px solid #e5e7eb'
-                }}
-              >
+              <HoverRow key={produto.id}>
                 <strong>{produto.codigo}</strong> - {produto.descricao}
                 <br />
                 Categoria: {produto.categoria}
                 <br />
                 Preço: {formatCurrency(produto.preco_venda || 0)}
-              </div>
+              </HoverRow>
             ))}
           </Card>
         )}
