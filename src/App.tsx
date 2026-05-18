@@ -43,6 +43,28 @@ function Card({ children, style = {} }: any) {
   )
 }
 
+function HoverRow({ children }: { children: React.ReactNode }) {
+  const [hovered, setHovered] = React.useState(false)
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        padding: '14px 12px',
+        borderBottom: '1px solid #e5e7eb',
+        borderLeft: hovered ? '3px solid #2563eb' : '3px solid transparent',
+        borderRadius: hovered ? 8 : 0,
+        background: hovered ? '#f0f6ff' : 'transparent',
+        transform: hovered ? 'translateX(4px)' : 'translateX(0)',
+        transition: 'all 0.18s ease',
+        cursor: 'pointer'
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
 function formatCurrency(value: number) {
   return value.toLocaleString('pt-BR', {
     style: 'currency',
@@ -361,19 +383,13 @@ export default function App() {
             </div>
 
             {filteredClientes.slice(0, 20).map((cliente) => (
-              <div
-                key={cliente.id}
-                style={{
-                  padding: '12px 0',
-                  borderBottom: '1px solid #e5e7eb'
-                }}
-              >
+              <HoverRow key={cliente.id}>
                 <strong>{cliente.nome_fantasia}</strong>
                 <br />
                 {cliente.razao_social}
                 <br />
                 CNPJ: {cliente.cnpj}
-              </div>
+              </HoverRow>
             ))}
           </Card>
         )}
