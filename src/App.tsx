@@ -338,7 +338,27 @@ export default function App() {
               }}
             />
 
-            <h3>{filteredClientes.length} clientes encontrados</h3>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+              <h3 style={{ margin: 0 }}>{filteredClientes.length} clientes encontrados</h3>
+              <button
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '10px 18px',
+                  background: '#2563eb',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: 10,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(37,99,235,0.25)'
+                }}
+              >
+                <span style={{ fontSize: 18, lineHeight: 1 }}>+</span> Novo Cliente
+              </button>
+            </div>
 
             {filteredClientes.slice(0, 20).map((cliente) => (
               <div
@@ -375,7 +395,27 @@ export default function App() {
               }}
             />
 
-            <h3>{filteredProdutos.length} produtos encontrados</h3>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+              <h3 style={{ margin: 0 }}>{filteredProdutos.length} produtos encontrados</h3>
+              <button
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '10px 18px',
+                  background: '#2563eb',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: 10,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(37,99,235,0.25)'
+                }}
+              >
+                <span style={{ fontSize: 18, lineHeight: 1 }}>+</span> Novo Produto
+              </button>
+            </div>
 
             {filteredProdutos.slice(0, 20).map((produto) => (
               <div
